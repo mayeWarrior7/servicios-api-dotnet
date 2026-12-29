@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ServiciosApi.Data;
@@ -26,6 +27,7 @@ public class EstablecimientosController(AppDbContext db) : ControllerBase
         return Ok(await query.ToListAsync());
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<Establecimiento>> Post([FromBody] CrearEstablecimientoDto dto)
     {

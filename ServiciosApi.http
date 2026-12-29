@@ -1,11 +1,32 @@
-@ServiciosApi_HostAddress = http://localhost:5184
+@baseUrl = http://localhost:5184
 
-GET {{ServiciosApi_HostAddress}}/openapi/v1.json
-Accept: application/json
+### 1. Insertar establecimiento
+POST {{baseUrl}}/api/establecimientos
+Content-Type: application/json
 
-###
+{
+  "nombre": "Panadería Central",
+  "encargado": "Carlos Pérez",
+  "direccion": "Calle 80 # 20-10",
+  "barrio": "Polo",
+  "celular": "3001234567",
+  "nit": "900123456-1",
+  "vencimientoFumigacion": "2026-12-10",
+  "vencimientoTanque": "2027-01-15",
+  "vencimientoExtintor": "2027-08-01",
+  "vencimientoKit": "2027-06-01",
+  "precioFumigacion": 120000,
+  "precioTanque": 180000,
+  "precioExtintor": 95000,
+  "precioKit": 70000,
+  "observaciones": "Solicitar certificado"
+}
 
-GET {{ServiciosApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### 2. Listar todos
+GET {{baseUrl}}/api/establecimientos
 
-###
+### 3. Buscar por NIT
+GET {{baseUrl}}/api/establecimientos?buscar=900123456
+
+### 4. Resumen del semáforo
+GET {{baseUrl}}/api/establecimientos/resumen
